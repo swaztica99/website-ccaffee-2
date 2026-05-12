@@ -1,0 +1,49 @@
+.aboutHero {
+    padding: 120px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.aboutHero h1 {
+    font-size: 3rem;
+    font-weight: 300;
+    margin-bottom: 60px;
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+.aboutContent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.textSide p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.textSide h3 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.imageSide img {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .aboutContent {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .aboutHero {
+        padding: 100px 20px;
+    }
+}

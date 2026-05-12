@@ -1,142 +1,413 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+.mainContainer {
+  background-color: white;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  /* Tambahkan padding-top sebesar tinggi navbar (80px) 
+     agar hero section tidak tertutup navbar */
+  padding-top: 80px;
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+/* HERO */
+.heroSection {
+  padding: 0 40px 40px 40px;
+  /* Jarak samping dan bawah untuk bingkai */
+  background: white;
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url('/hero-2.png');
+  /* Ganti dengan gambar kamu */
+  background-size: cover;
+  background-position: center;
   display: flex;
-  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  border-radius: 0px;
+  /* Sedikit lengkung jika mau, atau 0 untuk kaku */
+}
+
+.heroTitle {
+  font-size: 10rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -2px;
+  margin-top: -40px;
+}
+
+.heroSubtitle {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.menuSection {
+  padding: 100px 40px;
+  text-align: center;
+}
+
+.menuSection h2 {
+  font-size: 2rem;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* 3 kolom */
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.menuItem {
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  flex: 1;
+.menuImage {
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  aspect-ratio: 1 / 1;
+  /* Membuat gambar kotak sempurna */
+  background-color: #f0f0f0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease;
+  margin-bottom: 15px;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.menuImage:hover {
+  transform: scale(1.02);
+  /* Efek zoom halus saat hover */
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
+.productName {
+  font-size: 1.1rem;
   font-weight: 500;
-  color: var(--text-primary);
+  color: #1a1a1a;
+  margin-top: 10px;
+  letter-spacing: 1px;
 }
 
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
+.buttonContainer {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+  margin-top: 20px;
+}
+
+.moreMenuBtn {
+  padding: 12px 35px;
+  background-color: transparent;
+  border: 1px solid #1a1a1a;
+  color: #1a1a1a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
   cursor: pointer;
-  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+.moreMenuBtn:hover {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.gallerySection {
+  padding: 80px 40px;
+  /* Warna sedikit berbeda untuk memisahkan section */
+}
+
+.gallerySection h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 kolom di desktop */
+  gap: 15px;
+  /* Jarak antar foto yang tipis agar terlihat modern */
+}
+
+.galleryItem {
+  position: relative;
+  /* Penting untuk posisi caption */
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.galleryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  /* Gradasi agar teks terbaca */
+  color: white;
+  text-align: left;
+  transition: opacity 0.3s ease;
+}
+
+.roomName {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
   font-weight: 500;
+  margin: 0;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.galleryItem:hover .galleryImg {
+  transform: scale(1.05);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.locationSection {
+  padding: 100px 40px;
+  background-color: white;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.locationContainer {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  /* Kolom teks lebih kecil dari peta */
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.infoBox h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.addressDetail {
+  margin-bottom: 40px;
+}
+
+.addressDetail h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.addressDetail p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.mapWrapper {
+  width: 100%;
+  height: 450px;
+  /* Filter modern minimal */
+  overflow: hidden;
+  border: 1px solid #ffffff;
+}
+
+.mapWrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+
+.whatsappBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25D366;
+  /* Warna khas WhatsApp */
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.whatsappBtn:hover {
+  transform: scale(1.1);
+}
+
+.whatsappBtn img {
+  width: 40px;
+  height: 40px;
+  fill: currentColor;
+}
+
+.footer {
+  background-color: #ffffff;
+  /* Hitam elegan */
+  color: #ffffff;
+  padding: 80px 40px 30px 40px;
+  margin-top: 50px;
+}
+
+.footerContent {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  /* Kolom brand lebih lebar */
+  gap: 50px;
+}
+
+.footerBrand h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: #131313;
+}
+
+.footerBrand p {
+  color: #999;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.footerColumn h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #131313;
+}
+
+.footerLinks {
+  list-style: none;
+  padding: 0;
+}
+
+.footerLinks li {
+  margin-bottom: 12px;
+}
+
+.footerLinks a {
+  color: #999;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.footerLinks a:hover {
+  color: #000000;
+}
+
+.footerBottom {
+  max-width: 1100px;
+  margin: 60px auto 0 auto;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .navLinks {
+    display: none;
+  }
+
+  /* Sembunyikan menu di mobile atau buat burger */
+  .heroTitle {
+    font-size: 3rem;
+  }
+
+  .heroSection {
+    padding: 0 15px 20px 15px;
+  }
+
+  .menuGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .menuSection {
+    padding: 60px 20px;
+  }
+
+  .footerContent {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .footerBrand p {
+    margin: 0 auto;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    gap: 20px;
   }
 }
 
 @media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
   }
 
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .roomName {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+
+
+@media (max-width: 900px) {
+  .locationContainer {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .mapWrapper {
+    height: 300px;
+  }
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+@media (max-width: 1024px) {
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

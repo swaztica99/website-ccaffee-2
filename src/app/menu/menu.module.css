@@ -1,0 +1,107 @@
+.menuPageContainer {
+    padding: 120px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 5px;
+    margin-bottom: 60px;
+}
+
+.categoryBlock {
+    margin-bottom: 80px;
+}
+
+.categoryTitle {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    display: inline-block;
+}
+
+/* Grid Layout untuk Card */
+.menuGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px 30px;
+}
+
+.menuItemCard {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.menuItemCard:hover {
+    transform: translateY(-5px);
+}
+
+.imageWrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #f7f7f7;
+    margin-bottom: 20px;
+}
+
+.itemImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menuItemCard:hover .itemImage {
+    transform: scale(1.08);
+}
+
+.itemInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.itemName {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.itemPrice {
+    font-weight: 500;
+    color: #8d775f;
+}
+
+.itemDesc {
+    font-size: 0.9rem;
+    color: #777;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .menuPageContainer {
+        padding: 100px 20px;
+    }
+
+    .menuGrid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .menuPageContainer {
+        padding: 100px 20px;
+    }
+
+    .itemDots {
+        display: none;
+    }
+
+    /* Simpel di mobile */
+}

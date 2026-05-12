@@ -1,0 +1,124 @@
+/* src/components/navbar.module.css */
+.navbar {
+    position: fixed;
+    /* Membuat navbar tetap di posisi */
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Memenuhi lebar layar */
+    height: 80px;
+    /* Kita tentukan tinggi pasti agar mudah mengatur offset */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    /* Padding kiri kanan */
+    background: white;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    padding: 0px 60px;
+}
+
+.navLinks a {
+    margin-left: -60px;
+    padding: 0px 60px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+    transition: 0.2s;
+}
+
+/* Navigasi Desktop */
+.navLinks a:hover {
+    opacity: 50%;
+    /* Warna aksen saat hover */
+}
+
+/* Tombol Hamburger */
+.hamburger {
+    display: none;
+    /* Sembunyikan di desktop */
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 2100;
+    background: none;
+    border: none;
+    padding: 10px;
+}
+
+.line {
+    width: 25px;
+    height: 2px;
+    background-color: #1a1a1a;
+    transition: all 0.3s ease;
+}
+
+/* Animasi Hamburger ke X */
+.hamburger.open .line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.open .line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open .line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Menu Mobile Overlay */
+.mobileMenu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    /* Sembunyikan di luar layar */
+    width: 100%;
+    height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transition: right 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
+    z-index: 2050;
+}
+
+.mobileMenu.open {
+    right: 0;
+}
+
+.mobileMenu a {
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 30px;
+    }
+
+    .navLinks {
+        display: none;
+    }
+
+    /* Sembunyikan menu biasa */
+    .hamburger {
+        display: flex;
+    }
+
+    .logo {
+        padding: 0px 10px;
+    }
+
+    /* Munculkan hamburger */
+}
